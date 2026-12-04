@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RuangMatika — Prisma Segitiga</title>
+<style>
+:root{--navy:#16324f;--blue:#2563eb;--teal:#0f766e;--bg:#f3f7fb;--ink:#172b4d;--muted:#64748b;--white:#fff;--line:#dbe5ef}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#16324f,#2563eb);color:white;padding:22px max(20px,calc((100% - 1050px)/2));}
+header .brand{font-size:1.25rem;font-weight:800;letter-spacing:.3px}header p{margin:5px 0 0;color:#dbeafe}
+.shell{max-width:1050px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns:230px 1fr;gap:20px}
+nav,.panel{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px #16324f0a}
+nav{padding:12px;height:max-content;position:sticky;top:12px}nav button{display:block;width:100%;text-align:left;padding:12px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:inherit;cursor:pointer;margin:3px 0}nav button.active,nav button:hover{background:#eaf2ff;color:#1d4ed8;font-weight:700}
+main{min-width:0}.panel{padding:clamp(18px,4vw,32px);min-height:480px}.page{display:none}.page.active{display:block}
+h1{font-size:clamp(1.5rem,3vw,2rem);margin:0 0 10px}h2{font-size:1.25rem;margin-top:24px}p{line-height:1.65}.muted{color:var(--muted)}.tag{display:inline-block;background:#e0f2fe;color:#075985;padding:5px 10px;border-radius:999px;font-size:.85rem;font-weight:700}
+label{display:block;font-weight:650;margin:14px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:white}button.primary{background:var(--blue);color:white;border:0;border-radius:10px;padding:11px 17px;font:inherit;font-weight:700;cursor:pointer}button.secondary{background:#eaf2ff;color:#1d4ed8;border:0;border-radius:10px;padding:11px 17px;font:inherit;font-weight:700;cursor:pointer}.actions{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+.callout{background:#eff6ff;border-left:4px solid var(--blue);padding:14px 16px;border-radius:8px;margin:18px 0}.formula{font-size:1.2rem;font-weight:800;background:#f8fafc;padding:12px;border-radius:10px;display:inline-block}
+.visual{display:flex;justify-content:center;align-items:center;background:#f8fafc;border-radius:14px;padding:12px;margin:18px 0}.visual svg{max-width:100%;height:auto}
+.example,.question{border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}.options label{font-weight:400;display:flex;gap:9px;align-items:flex-start;padding:9px;border-radius:8px;background:#f8fafc;cursor:pointer}.options input{width:auto;margin-top:5px}
+.feedback{margin-top:10px;font-weight:650}.score{font-size:1.15rem;font-weight:800;color:var(--teal)}.chatbox{height:300px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:14px;background:#f8fafc;margin:15px 0}.bubble{padding:10px 13px;border-radius:12px;margin:8px 0;max-width:90%;white-space:pre-wrap}.user{background:#dbeafe;margin-left:auto}.bot{background:#e2e8f0}.chatrow{display:flex;gap:8px}.chatrow input{flex:1}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:.9rem}
+@media(max-width:700px){.shell{grid-template-columns:1fr}nav{position:static;display:grid;grid-template-columns:repeat(2,1fr);gap:2px}nav button{text-align:center;font-size:.9rem}.panel{min-height:0}}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ RuangMatika</div><p>Belajar bangun ruang dengan cara yang mudah dan menyenangkan</p></header>
+<div class="shell">
+<nav aria-label="Navigasi halaman">
+<button class="active" data-page="1">1 · Identitas</button><button data-page="2">2 · Materi</button><button data-page="3">3 · Contoh soal</button><button data-page="4">4 · Latihan</button><button data-page="5">5 · Tanya AI</button>
+</nav>
+<main><section class="panel">
+<div class="page active" id="page1">
+<span class="tag">Halaman 1 dari 5</span><h1>Selamat datang!</h1><p>Isi identitas terlebih dahulu sebelum mulai belajar.</p>
+<label for="nama">Nama siswa</label><input id="nama" placeholder="Masukkan nama lengkap">
+<label for="kelas">Kelas</label><select id="kelas"><option value="">Pilih kelas</option><option>VIII A</option><option>VIII B</option><option>VIII C</option><option>VIII D</option><option>Lainnya</option></select>
+<div class="callout">Topik pembelajaran: <b>Bangun Ruang — Prisma Segitiga</b></div><div class="actions"><span></span><button class="primary" onclick="go(2)">Mulai belajar →</button></div>
+</div>
+<div class="page" id="page2">
+<span class="tag">Halaman 2 dari 5</span><h1>Mengenal Bangun Ruang</h1><p>Bangun ruang adalah bangun tiga dimensi yang memiliki panjang, lebar, dan tinggi. Bangun ruang mempunyai volume (isi) dan, pada bangun sisi datar, luas permukaan.</p>
+<h2>Prisma segitiga</h2><p>Prisma segitiga adalah bangun ruang yang memiliki dua sisi berbentuk segitiga yang kongruen dan sejajar sebagai alas dan tutup, serta tiga sisi tegak berbentuk persegi panjang.</p>
+<div class="visual"><svg viewBox="0 0 420 230" role="img" aria-label="Ilustrasi prisma segitiga"><polygon points="75,150 145,45 215,150" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/><polygon points="205,185 275,80 345,185" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><path d="M75 150L205 185M145 45L275 80M215 150L345 185" stroke="#2563eb" stroke-width="2" fill="none"/><path d="M75 150L145 45L215 150Z" fill="none" stroke="#2563eb" stroke-width="2"/><path d="M205 185L275 80L345 185Z" fill="none" stroke="#2563eb" stroke-width="2"/><text x="145" y="25" text-anchor="middle" fill="#16324f" font-size="14">Alas segitiga</text><text x="275" y="65" text-anchor="middle" fill="#16324f" font-size="14">Tutup segitiga</text></svg></div>
+<h2>Unsur-unsur</h2><ul><li>5 sisi: 2 segitiga dan 3 persegi panjang.</li><li>9 rusuk.</li><li>6 titik sudut.</li></ul>
+<h2>Rumus penting</h2><p>Luas alas segitiga:</p><div class="formula">L<sub>alas</sub> = ½ × a × t<sub>segitiga</sub></div><p>Volume prisma:</p><div class="formula">V = L<sub>alas</sub> × T<sub>prisma</sub></div><p>Luas permukaan:</p><div class="formula">LP = 2 × L<sub>alas</sub> + (keliling alas × T<sub>prisma</sub>)</div>
+<div class="callout">Ingat: tinggi segitiga pada alas berbeda dengan tinggi prisma (jarak antara dua alas segitiga).</div>
+<div class="actions"><button class="secondary" onclick="go(1)">← Kembali</button><button class="primary" onclick="go(3)">Lanjut →</button></div>
+</div>
+<div class="page" id="page3">
+<span class="tag">Halaman 3 dari 5</span><h1>Contoh Soal dan Pembahasan</h1>
+<div class="example"><h2>Contoh 1 — Menghitung volume</h2><p>Sebuah prisma memiliki alas segitiga dengan panjang alas 8 cm dan tinggi segitiga 5 cm. Tinggi prisma 12 cm. Tentukan volumenya.</p><p><b>Penyelesaian:</b><br>Luas alas = ½ × 8 × 5 = 20 cm²<br>Volume = 20 × 12 = <b>240 cm³</b>.</p></div>
+<div class="example"><h2>Contoh 2 — Menghitung luas permukaan</h2><p>Alas prisma berbentuk segitiga siku-siku dengan sisi 3 cm, 4 cm, dan 5 cm. Tinggi prisma 10 cm. Tentukan luas permukaannya.</p><p><b>Penyelesaian:</b><br>Luas alas = ½ × 3 × 4 = 6 cm²<br>Keliling alas = 3 + 4 + 5 = 12 cm<br>LP = 2 × 6 + 12 × 10 = <b>132 cm²</b>.</p></div>
+<div class="actions"><button class="secondary" onclick="go(2)">← Kembali</button><button class="primary" onclick="go(4)">Kerjakan latihan →</button></div>
+</div>
+<div class="page" id="page4">
+<span class="tag">Halaman 4 dari 5</span><h1>Latihan Soal</h1><p>Jawab 7 soal berikut. Pilih satu jawaban untuk setiap soal, lalu tekan Periksa Jawaban.</p><p class="score" id="score">Skor: belum diperiksa</p>
+<form id="quiz">
+<div class="question"><b>1. Prisma segitiga memiliki berapa sisi?</b><div class="options"><label><input type="radio" name="q1" value="4">4 sisi</label><label><input type="radio" name="q1" value="5">5 sisi</label><label><input type="radio" name="q1" value="6">6 sisi</label></div></div>
+<div class="question"><b>2. Berapa titik sudut prisma segitiga?</b><div class="options"><label><input type="radio" name="q2" value="6">6</label><label><input type="radio" name="q2" value="8">8</label><label><input type="radio" name="q2" value="9">9</label></div></div>
+<div class="question"><b>3. Alas segitiga 6 cm dan tinggi segitiga 4 cm. Luas alasnya adalah…</b><div class="options"><label><input type="radio" name="q3" value="12">12 cm²</label><label><input type="radio" name="q3" value="24">24 cm²</label><label><input type="radio" name="q3" value="10">10 cm²</label></div></div>
+<div class="question"><b>4. Luas alas prisma 15 cm² dan tinggi prisma 7 cm. Volumenya…</b><div class="options"><label><input type="radio" name="q4" value="105">105 cm³</label><label><input type="radio" name="q4" value="22">22 cm³</label><label><input type="radio" name="q4" value="75">75 cm³</label></div></div>
+<div class="question"><b>5. Alas segitiga siku-siku bersisi 5, 12, 13 cm. Keliling alasnya…</b><div class="options"><label><input type="radio" name="q5" value="30">30 cm</label><label><input type="radio" name="q5" value="17">17 cm</label><label><input type="radio" name="q5" value="60">60 cm</label></div></div>
+<div class="question"><b>6. Luas alas 10 cm², keliling alas 16 cm, tinggi prisma 5 cm. Luas permukaan…</b><div class="options"><label><input type="radio" name="q6" value="100">100 cm²</label><label><input type="radio" name="q6" value="80">80 cm²</label><label><input type="radio" name="q6" value="50">50 cm²</label></div></div>
+<div class="question"><b>7. Volume prisma 180 cm³ dan luas alas 15 cm². Tinggi prismanya…</b><div class="options"><label><input type="radio" name="q7" value="12">12 cm</label><label><input type="radio" name="q7" value="165">165 cm</label><label><input type="radio" name="q7" value="10">10 cm</label></div></div>
+<button type="button" class="primary" onclick="checkQuiz()">Periksa Jawaban</button> <button type="button" class="secondary" onclick="resetQuiz()">Ulangi</button><div id="results" aria-live="polite"></div>
+</form><div class="actions"><button class="secondary" onclick="go(3)">← Kembali</button><button class="primary" onclick="go(5)">Tanya AI →</button></div>
+</div>
+<div class="page" id="page5">
+<span class="tag">Halaman 5 dari 5</span><h1>Tanya AI Pembelajaran</h1><p>Masih bingung? Ketik pertanyaan tentang prisma segitiga. Chat ini dapat dihubungkan ke layanan DeepSeek melalui backend sekolah/guru.</p>
+<div class="callout"><b>Catatan pengembang:</b> agar chat benar-benar memakai DeepSeek, buat endpoint backend <code>/api/chat</code> yang menyimpan API key secara rahasia. Jangan memasukkan API key ke file HTML.</div>
+<div class="chatbox" id="chatbox" aria-live="polite"><div class="bubble bot">Halo! Saya asisten belajar. Tanyakan tentang unsur, rumus, volume, atau luas permukaan prisma segitiga. (Mode demo: jawaban otomatis sederhana.)</div></div>
+<div class="chatrow"><input id="chatInput" placeholder="Tulis pertanyaanmu…" aria-label="Pertanyaan untuk AI"><button class="primary" onclick="sendChat()">Kirim</button></div>
+<div class="actions"><button class="secondary" onclick="go(4)">← Kembali ke latihan</button><button class="primary" onclick="go(1)">Selesai</button></div>
+</div>
+</section></main></div><footer>RuangMatika · Media belajar Matematika Kelas VIII</footer>
+<script>
+function go(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.querySelector('#page'+n).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',+b.dataset.page===n));window.scrollTo({top:0,behavior:'smooth'});}
+const answers={q1:'5',q2:'6',q3:'12',q4:'105',q5:'30',q6:'100',q7:'12'};
+function checkQuiz(){let score=0,answered=0;const weights=[14,14,14,14,14,14,16];let out='';for(let i=1;i<=7;i++){let chosen=document.querySelector(`input[name=q${i}]:checked`);if(chosen){answered++;if(chosen.value===answers['q'+i]){score+=weights[i-1];out+=`<p>Soal ${i}: benar (+${weights[i-1]} poin)</p>`;}else out+=`<p>Soal ${i}: belum tepat (jawaban benar: ${answers['q'+i]})</p>`;}else out+=`<p>Soal ${i}: belum dijawab</p>`;}document.getElementById('score').textContent=`Skor: ${score}/100`;document.getElementById('results').innerHTML=`<div class="callout"><b>${answered}/7 soal dijawab.</b>${out}</div>`;}
+function resetQuiz(){document.getElementById('quiz').reset();document.getElementById('score').textContent='Skor: belum diperiksa';document.getElementById('results').innerHTML='';}
+function sendChat(){const input=document.getElementById('chatInput'),q=input.value.trim();if(!q)return;addBubble(q,'user');input.value='';const lower=q.toLowerCase();let a='Saya bisa membantu belajar prisma segitiga. Coba tanyakan rumus volume (luas alas × tinggi prisma), luas permukaan, atau unsur-unsurnya.';if(lower.includes('volume'))a='Volume prisma segitiga = luas alas segitiga × tinggi prisma. Luas alas segitiga = ½ × alas × tinggi segitiga. Pastikan satuan volume adalah cm³, m³, dan sebagainya.';else if(lower.includes('permukaan')||lower.includes('luas'))a='Luas permukaan = 2 × luas alas + (keliling alas × tinggi prisma). Jumlahkan luas dua segitiga dan tiga sisi tegaknya.';else if(lower.includes('sisi')||lower.includes('unsur'))a='Prisma segitiga memiliki 5 sisi, 9 rusuk, dan 6 titik sudut. Sisinya terdiri dari 2 segitiga dan 3 persegi panjang.';setTimeout(()=>addBubble(a,'bot'),250);}
+function addBubble(text,kind){const b=document.createElement('div');b.className='bubble '+kind;b.textContent=text;document.getElementById('chatbox').appendChild(b);document.getElementById('chatbox').scrollTop=99999;}
+document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();});
+</script></body></html>
